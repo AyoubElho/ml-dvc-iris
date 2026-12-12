@@ -1,0 +1,32 @@
+stages:
+  prepare:
+    cmd: python scripts/preprocess.py
+    deps:
+      - data/iris.csv
+      - params.yaml
+    outs:
+      - data/iris_preprocessed.csv
+  train:
+    cmd: python src/train.py
+    deps:
+      - data/iris_preprocessed.csv
+      - params.yaml
+    outs:
+      - models/model.pkl
+    metrics:
+      - metrics/train_metrics.json:
+          cache: false
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+      - data/iris_preprocessed.csv
+      - models/model.pkl
+    metrics:
+      - metrics/best_metrics.json:
+          cache: false
+  deploy:
+    cmd: python scripts/deploy.py
+    deps:
+      - models/model.pkl
+    outs:
+      - models/model_deployed.pkl

@@ -1,0 +1,34 @@
+"""Stage train : entraîne un RandomForest sur les données préprocessées."""
+import json
+from pathlib import Path
+
+import joblib
+import pandas as pd
+import yaml
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score
+from sklearn.model_selection import train_test_split
+
+params = yaml.safe_load(open("params.yaml"))["train"]
+
+df = pd.read_csv("data/iris_preprocessed.csv")
+X = df.drop(columns=["target"])
+y = df["target"]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=params["test_size"], random_state=params["random_state"],
+)
+
+model = RandomForestClassifier(
+    n_estimators=params["n_estimators"], random_state=params["random_state"],
+)
+model.fit(X_train, y_train)
+
+acc = accuracy_score(y_test, model.predict(X_test))
+print(f"Accuracy (test): {acc:.4f}")
+
+Path("models").mkdir(exist_ok=True)
+joblib.dump(model, "models/model.pkl")
+Path("metrics").mkdir(exist_ok=True)
+json.dump({"test_accuracy": acc}, open("metrics/train_metrics.json", "w"), indent=2)
+print("Saved models/model.pkl and metrics/train_metrics.json")
