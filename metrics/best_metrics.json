@@ -1,3 +1,5 @@
 {
-  "accuracy_full_data": 1.0
+    "best_accuracy_full_data": 1.0,
+    "source_eval_metrics": "metrics/eval_metrics.json",
+    "source_model": "models/random_forest.pkl"
 }

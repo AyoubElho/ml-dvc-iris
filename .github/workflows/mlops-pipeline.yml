@@ -67,3 +67,44 @@ jobs:
       - name: Git push (publier dvc.lock après dvc push)
         if: github.event_name == 'push'
         run: git push origin HEAD:${{ github.ref_name }}
+
+  build-and-push-image:
+    needs: run-pipeline
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write   # publier sur ghcr.io avec le GITHUB_TOKEN
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: ${{ secrets.AWS_DEFAULT_REGION }}
+      AWS_EC2_METADATA_DISABLED: "true"
+      AWS_REQUEST_CHECKSUM_CALCULATION: "when_required"
+      AWS_RESPONSE_CHECKSUM_VALIDATION: "when_required"
+    steps:
+      - name: Checkout main (avec le dvc.lock du bot)
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Récupérer le modèle de production depuis B2
+        run: |
+          pip install "dvc[s3]==3.63.0" "pathspec<1"
+          dvc pull models/production_model.pkl
+
+      - name: Login ghcr.io (GITHUB_TOKEN)
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | \
+            docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Build et push de l'image de production
+        run: |
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}/iris-production:latest"
+          docker build -t "$IMAGE" .
+          docker push "$IMAGE"

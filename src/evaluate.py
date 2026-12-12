@@ -11,7 +11,7 @@ y = df["target"]
 features = list(X.columns)
 target_names = ["setosa", "versicolor", "virginica"]
 
-model = joblib.load("models/model.pkl")
+model = joblib.load("models/random_forest.pkl")
 acc = accuracy_score(y, model.predict(X))
 print(f"Accuracy (données complètes): {acc:.4f}")
 

@@ -21,17 +21,26 @@ X_train, X_test, y_train, y_test = train_test_split(
 )
 
 model = RandomForestClassifier(
-    n_estimators=params["n_estimators"], random_state=params["random_state"],
+    n_estimators=params["n_estimators"],
+    max_depth=params["max_depth"],
+    random_state=params["random_state"],
 )
 model.fit(X_train, y_train)
 
 acc = accuracy_score(y_test, model.predict(X_test))
 print(f"Accuracy (test): {acc:.4f}")
 
+feature_importances = [
+    {"feature": f, "importance": float(i)}
+    for f, i in zip(features, model.feature_importances_)
+]
+
 Path("models").mkdir(exist_ok=True)
-joblib.dump(model, "models/model.pkl")
+joblib.dump(model, "models/random_forest.pkl")
 Path("metrics").mkdir(exist_ok=True)
 json.dump(
     {"accuracy_test": acc}, open("metrics/train_metrics.json", "w"), indent=2,
 )
-print("Saved models/model.pkl and metrics/train_metrics.json")
+json.dump(feature_importances, open("metrics/feature_importances.json", "w"), indent=2)
+print("Saved models/random_forest.pkl, metrics/train_metrics.json,"
+      " metrics/feature_importances.json")

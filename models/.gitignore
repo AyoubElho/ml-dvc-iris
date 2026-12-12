@@ -1,2 +1,4 @@
 /model.pkl
 /model_deployed.pkl
+/random_forest.pkl
+/production_model.pkl

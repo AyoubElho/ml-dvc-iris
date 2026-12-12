@@ -2,37 +2,43 @@ stages:
   prepare:
     cmd: python scripts/preprocess.py
     deps:
+      - scripts/preprocess.py
       - data/iris.csv
-      - params.yaml
     outs:
       - data/iris_preprocessed.csv
   train:
     cmd: python src/train.py
     deps:
+      - src/train.py
       - data/iris_preprocessed.csv
       - params.yaml
-      - src/train.py
     outs:
-      - models/model.pkl
+      - models/random_forest.pkl
     metrics:
       - metrics/train_metrics.json:
+          cache: false
+      - metrics/feature_importances.json:
           cache: false
   evaluate:
     cmd: python src/evaluate.py
     deps:
-      - data/iris_preprocessed.csv
-      - models/model.pkl
       - src/evaluate.py
+      - models/random_forest.pkl
+      - data/iris_preprocessed.csv
     metrics:
       - metrics/eval_metrics.json:
-          cache: false
-      - metrics/feature_importances.json:
           cache: false
       - metrics/class_metrics.json:
           cache: false
   deploy:
     cmd: python scripts/deploy.py
     deps:
-      - models/model.pkl
+      - scripts/deploy.py
+      - models/random_forest.pkl
+      - metrics/eval_metrics.json
+      - metrics/best_metrics.json
     outs:
-      - models/model_deployed.pkl
+      # persist: true -> DVC ne supprime pas ces sorties avant d'exécuter le
+      # stage : deploy.py peut lire le meilleur modèle précédent.
+      - models/production_model.pkl:
+          persist: true
