@@ -1,0 +1,18 @@
+# Jamais d'identifiants ni de cache dans l'image
+.git
+.dvc/config.local
+.dvc/cache
+.dvc/tmp
+.venv
+venv
+__pycache__
+*.pyc
+reports
+b2.env
+
+# Données et modèles : récupérés par dvc pull (on garde les .dvc)
+data/*
+!data/*.dvc
+models/*
+# seul le modèle de production peut être embarqué (job Docker de la CI)
+!models/production_model.pkl
