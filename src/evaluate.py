@@ -41,8 +41,4 @@ json.dump(
 )
 json.dump(feature_importances, open("metrics/feature_importances.json", "w"), indent=2)
 json.dump(class_metrics, open("metrics/class_metrics.json", "w"), indent=2)
-json.dump(
-    {"accuracy_full_data": acc},
-    open("metrics/best_metrics.json", "w"), indent=2,
-)
 print("Saved metrics/eval_metrics.json, feature_importances.json, class_metrics.json")
