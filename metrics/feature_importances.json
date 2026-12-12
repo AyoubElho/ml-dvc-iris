@@ -1,0 +1,18 @@
+[
+  {
+    "feature": "sepal_length",
+    "importance": 0.10809762464246378
+  },
+  {
+    "feature": "sepal_width",
+    "importance": 0.030386812473242528
+  },
+  {
+    "feature": "petal_length",
+    "importance": 0.43999397414456937
+  },
+  {
+    "feature": "petal_width",
+    "importance": 0.4215215887397244
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "class": "setosa",
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 50.0
+  },
+  {
+    "class": "versicolor",
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 50.0
+  },
+  {
+    "class": "virginica",
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 50.0
+  }
+]

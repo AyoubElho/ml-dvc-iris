@@ -11,6 +11,7 @@ stages:
     deps:
       - data/iris_preprocessed.csv
       - params.yaml
+      - src/train.py
     outs:
       - models/model.pkl
     metrics:
@@ -21,8 +22,13 @@ stages:
     deps:
       - data/iris_preprocessed.csv
       - models/model.pkl
+      - src/evaluate.py
     metrics:
-      - metrics/best_metrics.json:
+      - metrics/eval_metrics.json:
+          cache: false
+      - metrics/feature_importances.json:
+          cache: false
+      - metrics/class_metrics.json:
           cache: false
   deploy:
     cmd: python scripts/deploy.py

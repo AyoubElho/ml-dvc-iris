@@ -14,6 +14,7 @@ params = yaml.safe_load(open("params.yaml"))["train"]
 df = pd.read_csv("data/iris_preprocessed.csv")
 X = df.drop(columns=["target"])
 y = df["target"]
+features = list(X.columns)
 
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=params["test_size"], random_state=params["random_state"],
@@ -30,5 +31,7 @@ print(f"Accuracy (test): {acc:.4f}")
 Path("models").mkdir(exist_ok=True)
 joblib.dump(model, "models/model.pkl")
 Path("metrics").mkdir(exist_ok=True)
-json.dump({"test_accuracy": acc}, open("metrics/train_metrics.json", "w"), indent=2)
+json.dump(
+    {"accuracy_test": acc}, open("metrics/train_metrics.json", "w"), indent=2,
+)
 print("Saved models/model.pkl and metrics/train_metrics.json")
