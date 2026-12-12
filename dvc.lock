@@ -1,0 +1,66 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python scripts/preprocess.py
+    deps:
+    - path: data/iris.csv
+      hash: md5
+      md5: 4224576f0267bf88902f87f0f6200967
+      size: 2757
+    - path: params.yaml
+      hash: md5
+      md5: 94e283f7c6ced98575f4ced3d248f9f0
+      size: 63
+    outs:
+    - path: data/iris_preprocessed.csv
+      hash: md5
+      md5: 89883bd3299fee9892be491bef0f72bd
+      size: 12117
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/iris_preprocessed.csv
+      hash: md5
+      md5: 89883bd3299fee9892be491bef0f72bd
+      size: 12117
+    - path: params.yaml
+      hash: md5
+      md5: 94e283f7c6ced98575f4ced3d248f9f0
+      size: 63
+    outs:
+    - path: metrics/train_metrics.json
+      hash: md5
+      md5: d8721ddfb1601e6c66a4a184675adc8c
+      size: 26
+    - path: models/model.pkl
+      hash: md5
+      md5: c87dd666cb774dd0cb78ed38b854f2f1
+      size: 249697
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: data/iris_preprocessed.csv
+      hash: md5
+      md5: 89883bd3299fee9892be491bef0f72bd
+      size: 12117
+    - path: models/model.pkl
+      hash: md5
+      md5: c87dd666cb774dd0cb78ed38b854f2f1
+      size: 249697
+    outs:
+    - path: metrics/best_metrics.json
+      hash: md5
+      md5: 71b05a3fdcee0b697b78624525fcaa8f
+      size: 26
+  deploy:
+    cmd: python scripts/deploy.py
+    deps:
+    - path: models/model.pkl
+      hash: md5
+      md5: c87dd666cb774dd0cb78ed38b854f2f1
+      size: 249697
+    outs:
+    - path: models/model_deployed.pkl
+      hash: md5
+      md5: c87dd666cb774dd0cb78ed38b854f2f1
+      size: 249697
