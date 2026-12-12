@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Données brutes (suivies par DVC, pas par Git)
+data/iris.csv
+
+# Artefacts générés
+models/
+data/processed/
+
+# OS / éditeurs
+.DS_Store
+.vscode/
+.idea/
