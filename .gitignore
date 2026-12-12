@@ -1,17 +1,15 @@
-# Python
+# Environnements et caches Python
 .venv/
+venv/
 __pycache__/
 *.pyc
-.ipynb_checkpoints/
 
-# Données brutes (suivies par DVC, pas par Git)
-data/iris.csv
+# Rapport CML (régénéré à chaque exécution)
+reports/
 
-# Artefacts générés
-models/
-data/processed/
+# NE PAS ignorer .dvc/ : .dvc/config, .dvc/.gitignore sont versionnés.
+# Les données et modèles suivis par DVC sont ignorés par les .gitignore
+# que DVC écrit lui-même dans data/ et models/.
 
-# OS / éditeurs
-.DS_Store
-.vscode/
-.idea/
+# Fichier d'identifiants pour docker run --env-file (jamais versionné)
+b2.env

@@ -1,0 +1,5 @@
+# Normalisation des fins de ligne : mêmes empreintes md5 Windows/Linux
+* text=auto eol=lf
+
+# Modèles binaires : pas de conversion de fins de ligne
+*.pkl binary
